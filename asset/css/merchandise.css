@@ -1,0 +1,243 @@
+body {
+  font-family: "Montserrat", sans-serif;
+  padding: 20px;
+}
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background-color: white;
+  padding-top: 20px;
+}
+
+.home-icon {
+  text-decoration: none;
+  color: #212529;
+}
+
+.home-icon i:hover {
+  color: #6c757d;
+  transition: 0.3s;
+}
+
+.catalog-title {
+  padding: 0 20px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  font-size: 60px;
+}
+
+.filter-container {
+  padding: 0 20px 20px 20px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 8px 15px;
+  border: 1px solid #212529;
+  background: none;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-button.active {
+  background-color: #b8e801;
+  color: white;
+}
+/* card */
+.card-container {
+  margin-top: 20px;
+}
+.card {
+  transition: transform 0.3s ease;
+  border-radius: 25px;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.muted {
+  font-size: 0.8rem;
+}
+.harga {
+  text-align: right;
+  margin-left: auto;
+  font-size: 1.2rem;
+}
+.product-card {
+  transition: transform 0.3s ease;
+  margin-bottom: 20px;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+}
+.product-image {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border: 1px solid #212529;
+  border-radius: 15px;
+  padding: 8px;
+  width: 100%;
+  height: auto;
+}
+.cart-add-btn {
+  font-size: 1.5rem;
+  font-weight: 600;
+  background-color: #b8e801;
+  color: white;
+  border-radius: 20px;
+  margin-top: 10px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; /* Menambahkan transisi untuk hover */
+}
+.cart-add-btn:hover {
+  background: #8baf00;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(139, 175, 0, 0.4);
+}
+
+.cart-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* detail merchandise */
+.product-title {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.product-category {
+  font-size: 1.2rem;
+  color: #6c757d;
+  margin-bottom: 3rem;
+  font-weight: 600;
+}
+
+.product-price {
+  font-size: 3rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #601feb;
+}
+
+.option-label {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #6c757d;
+}
+
+.size-btn {
+  font-size: 1.1rem;
+  padding: 0.5rem 1.5rem;
+}
+.size-btn:hover {
+  background-color: #b8e801;
+  color: white;
+}
+.order-btn {
+  font-size: 2rem;
+  font-weight: 600;
+  background-color: #b8e801;
+  color: white;
+  border-radius: 20px;
+}
+.order-btn:hover {
+  background-color: #601feb;
+  color: white;
+}
+.desc-title {
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+.desc-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.img-merchand {
+  border-radius: 50px;
+}
+.cart-btn {
+  font-size: 2rem;
+  font-weight: 600;
+  background-color: #b8e801;
+  color: white;
+  border-radius: 20px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cart-btn:hover {
+  background: #8baf00;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(139, 175, 0, 0.4);
+}
+/* keranjang */
+.card-order {
+  width: 30%;
+}
+
+@media (max-width: 768px) {
+  .product-card {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .text-muted {
+    font-size: 0.75rem;
+  }
+
+  .product-image {
+    padding: 5px;
+  }
+
+  .catalog-title {
+    font-size: 40px;
+  }
+
+  .filter-buttons {
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    flex: 0 0 calc(50% - 5px);
+    margin-bottom: 10px;
+  }
+
+  .harga {
+    text-align: left;
+    margin-left: 0;
+    font-size: 1rem;
+  }
+  .form {
+    width: 100%;
+  }
+  .cart-add-btn {
+    font-size: 1rem;
+    width: 100%;
+  }
+}

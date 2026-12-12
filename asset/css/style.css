@@ -1,0 +1,1957 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap");
+body {
+  font-family: "Montserrat", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* chat bubble */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.floating-whatsapp:hover {
+  transform: scale(1.1);
+  color: white;
+}
+
+.popup {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+  display: none;
+}
+
+.chat-bubble {
+  position: relative;
+  background: #DCF8C6;
+  padding: 15px;
+  border-radius: 15px;
+  max-width: 200px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.chat-bubble:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 20px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #DCF8C6;
+}
+
+.popup-content {
+  text-align: center;
+}
+
+.popup-content p {
+  margin: 0;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+.popup-content i {
+  color: #25D366;
+  font-size: 20px;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+/* nav   */
+.logo img {
+  width: 120px;
+  height: auto;
+}
+nav {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  z-index: 999; /* Menambahkan z-index agar navbar selalu di atas */
+}
+
+nav .navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  * Efek blur */
+  border-radius: 15px;
+}
+
+nav .navbar .nav-btn {
+  display: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+nav .navbar .nav-btn::before {
+  content: "\f0c9";
+  font-family: fontawesome;
+  font-size: 26px;
+  color: #000;
+}
+
+nav .navbar .nav-btn.active::before {
+  content: "\f00d";
+}
+
+nav .navbar .logo:hover {
+  color: #b8e801;
+  transform: scale(1.05);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+nav .navbar .main-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+}
+
+nav .navbar .main-menu li {
+  padding: 0 15px;
+  margin: 0 15px;
+  list-style: none;
+  border: 1px solid #b8e801;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+nav .navbar .main-menu li:hover {
+  background-color: #b8e801;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(184, 232, 1, 0.3);
+}
+
+nav .navbar .main-menu li a {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2f2f2f;
+  padding: 5px 30px;
+  transition: 0.3s;
+}
+
+nav .navbar .main-menu li a:hover {
+  color: #2f2f2f;
+}
+
+nav .navbar .btn-register{
+  border-radius: 100px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2f2f2f;
+  background: #b8e801;
+  padding: 5px 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 80px;
+  border: none;
+}
+
+nav .navbar .btn-register:hover {
+  background: #8baf00;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(139, 175, 0, 0.4);
+}
+
+.btn-mobile {
+  display: none;
+}
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu.show,
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: #b8e801;
+  min-width: 160px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+.dropdown-menu.show{
+  display: block;
+}
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item  {
+  border: 1px solid #111111;
+  border-radius:20px;
+  margin-bottom: 10px;
+  /* Menambahkan jarak antara tombol */
+}
+.dropdown-item:hover  {
+  background: #8baf00;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(139, 175, 0, 1);
+  /* Menambahkan jarak antara tombol */
+}
+/* hero */
+.hero {
+  padding: 200px 0 100px 0;
+}
+.small-text {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: #767676;
+}
+.display-1 {
+  font-size: 130px;
+  font-weight: 900;
+  color: #2f2f2f;
+}
+.img-sek {
+  width: 100px;
+  vertical-align: middle;
+}
+.display-2 {
+  font-weight: 1200;
+  color: #2f2f2f;
+}
+.exhi {
+  color: #fff;
+  font-size: 120px;
+  left: 50px;
+  position: relative;
+  font-weight: 900;
+}
+.year {
+  color: #2f2f2f;
+  font-size: 200px;
+  position: relative;
+  z-index: 2;
+  left: 350px;
+  top: -20px;
+}
+.bg-exhi {
+  background-color: #601feb;
+  width: 700px;
+  height: 160px;
+  top: 0px;
+  left: 30px;
+  z-index: 1;
+  transform: rotate(5deg);
+  border-radius: 50px;
+}
+.text-slogan {
+  color: #2f2f2f;
+  font-weight: 100;
+  letter-spacing: 2px;
+  font-size: 40px;
+}
+.btn-scroll {
+  background-color: #b8e801;
+  color: #2f2f2f;
+  border-radius: 25px;
+  padding: 5px 5px;
+  font-weight: 700;
+  border: none;
+  width: 200px;
+  height: 50px;
+  transition: ease 0.3s;
+}
+.btn-scroll:hover {
+  background-color: #000564;
+  color: #fff;
+}
+.planet {
+  top: 500px;
+  display: none;
+}
+.pulau {
+  top: 10px;
+  right: 0;
+  display: none;
+}
+
+/* about */
+.about {
+  padding-bottom: 100px ;
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.about .small-text {
+  font-size: 40px;
+  color: #2f2f2f;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  height: 10px;
+  font-weight: 200;
+}
+
+.about .what-is {
+  font-size: 160px;
+  font-weight: bold;
+  margin: 0 0 30px 0;
+  color: #b8e801;
+}
+
+.about .line-decoration {
+  width: 550px;
+  height: 30px;
+  background: #601feb;
+  border-radius: 25px;
+  margin-top: -15px;
+}
+
+.about .about-img {
+  width: 550px;
+  right: 10px;
+  top: -130px;
+  z-index: -1;
+}
+
+.about .si-exhibition {
+  font-size: 70px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  right: 0px;
+  top: 180px;
+  background-color: #b8e801;
+  padding: 10px 20px;
+  border-radius: 25px;
+  color: #fff;
+  width: 570px;
+  height: 100px;
+  font-style: italic;
+}
+.row-text-about {
+  margin-top: 100px;
+}
+.text-about {
+  font-size: 24px;
+  font-weight: 500;
+  text-align: justify;
+}
+
+/* event */
+.event {
+  padding: 100px 30px;
+  background-color: #111111;
+  border-radius: 65px;
+  
+}
+
+.event .small-text {
+  font-size: 60px;
+  color: #fff;
+
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.event .text-about {
+  font-size: 20px;
+  font-weight: 600;
+  color: #b0b0b0;
+  max-width: 500px;
+}
+
+.hr-event {
+  border: none;
+  height: 3px;
+  background-color: #b8e801;
+  margin: 20px 0;
+}
+
+.event .display-1 {
+  font-size: 130px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.event .display-2 {
+  font-size: 50px;
+  font-weight: 600;
+  color: #b8e801;
+  margin: 20px 0;
+}
+/* swiper */
+.slide-container {
+  width: 100%;
+  padding: 0 0;
+  position: relative;
+}
+
+.slide-content {
+  margin: 40px;
+  overflow: visible;
+  border-radius: 25px;
+  padding-bottom: 50px;
+}
+
+.swiper-slide {
+  border-radius: 25px;
+  background-color: #2f2f2f;
+  transition: all 0.8s ease-in-out;
+  transform: scale(0.9);
+  width: 400px; /* Lebar tetap */
+  height: 700px; /* Tinggi tetap */
+}
+
+.swiper-slide-active {
+  background-color: #601feb;
+  transition: all 0.8s ease-in-out;
+  transform: scale(1);
+}
+
+a {
+  text-decoration: none;
+}
+
+.card-content-name,
+.card-content-des {
+  padding: 0px 14px;
+}
+
+.card-content-name {
+  margin-bottom: 10px;
+  width: 70%;
+}
+.card-content-des{
+  height: 160px;
+}
+.name {
+  font-size: 48px;
+  color: #b8e801;
+  text-align: left;
+  min-height: 45px; /* Minimal height */
+  margin: 10px 0;
+  font-weight: 600;
+  word-wrap: break-word; /* Memungkinkan text untuk wrap */
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.2; /* Mengatur line height */
+}
+
+.description {
+  font-size: 16.5px;
+  color: #cbcbcb;
+  text-align: left;
+  font-weight: 500;
+  min-height: 100px; /* Minimal height */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.5; /* Mengatur line height */
+  margin-bottom: 20px; /* Memberi ruang di bawah */
+}
+
+.swiper-navBtn::before,
+.swiper-navBtn::after {
+  font-size: 40px;
+}
+
+.swiper-pagination {
+  position: absolute;
+  bottom: 10px !important;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.swiper-pagination-bullet {
+  background-color: #601feb;
+  opacity: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 4px;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #b8e801;
+}
+
+.swiper-navBtn {
+  display: none;
+}
+
+.hr-card {
+  width: 90%;
+  margin-left: 5%;
+}
+.circle-arrow {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  background-color: #b8e801;
+  border-radius: 50%;
+  border: 6px solid #2f2f2f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transform: rotate(-45deg);
+  transition: all 0.3s ease;
+}
+
+.card:hover .circle-arrow {
+  transform: rotate(140deg);
+}
+
+.card-arrow {
+  font-size: 30px;
+}
+
+/* roundown */
+.roundown-container {
+  position: relative;
+}
+
+/* TIMELINE
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.timeline {
+  position: relative;
+  white-space: nowrap;
+  max-width: 40000px;
+  padding: 0 10px;
+  margin: 100px auto;
+  display: 
+  grid-template-columns: 100% auto;
+  grid-gap: 20px;
+  height: 700px;
+  display: flex;
+  align-items: center;
+}
+.timeline-container {
+  align-items: center;
+  height: 100%;
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 30px;
+  width: 100px;
+  z-index: 2;
+}
+
+.timeline::after {
+  right: 0;
+  background: linear-gradient(270deg, #111111 0%, #111111 50%, rgba(17, 17, 17, 0) 100%);
+}
+
+.timeline::before {
+  left: 0;
+  background: linear-gradient(90deg, #111111 0%, #111111 50%, rgba(17, 17, 17, 0) 100%);
+}
+
+.timeline ol::-webkit-scrollbar {
+  height: 12px;
+}
+
+.timeline ol::-webkit-scrollbar-thumb,
+.timeline ol::-webkit-scrollbar-track {
+  border-radius: 92px;
+}
+
+.timeline ol::-webkit-scrollbar-thumb {
+  background: #b8e801;
+}
+
+.timeline ol::-webkit-scrollbar-track {
+  background: #b8e801;
+}
+
+.timeline ol {
+  font-size: 0;
+  padding: 250px 0;
+  transition: all 1s;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  -ms-scroll-snap-type: x mandatory;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #b8e801 #111111;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.timeline ol li {
+  position: relative;
+  display: inline-block;
+  list-style-type: none;
+  width: 300px;
+  height: 5px;
+  background: #fff;
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+.timeline ol li:last-child {
+  width: 500px;
+}
+
+.timeline ol li:not(:first-child) {
+  margin-left: 14px;
+}
+
+.timeline ol li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1px);
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #b8e801;
+  z-index: 1;
+}
+
+.timeline ol li div {
+  position: absolute;
+  left: 120%;
+  transform: translateX(100%);
+  width: 400px;
+  padding: 15px;
+  font-size: 1rem;
+  white-space: normal;
+  color: #323135;
+}
+
+.timeline ol li div img {
+  width: 280px;
+  border-radius: 15px;
+}
+
+.timeline ol li div p {
+  font-size: 20px;
+  color: #fff;
+}
+
+.timeline ol li div::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.timeline ol li:nth-child(odd) div {
+  top: -16px;
+  transform: translate(-50%, -100%);
+  border-radius: 10px 10px 10px 0;
+}
+
+.timeline ol li:nth-child(even) div {
+  top: calc(100% + 16px);
+  transform: translateX(-50%);
+}
+
+.timeline time {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #01565b;
+}
+
+/* map */
+.map {
+  margin-top: 200px;
+}
+.text-map {
+  margin-bottom: 100px;
+}
+.text-map h2 {
+  font-size: 90px;
+  font-weight: 700;
+  color: #2f2f2f;
+  margin-bottom: -30px;
+}
+
+.text-map h1 {
+  font-size: 170px;
+  font-weight: 600;
+  color: #b8e801;
+  margin: 0;
+  padding-left: 100px;
+}
+/* merchandise */
+
+.merchandise{
+  padding: 0 30px;
+}
+
+.merch-title {
+  letter-spacing: 15px;
+  font-size: 34px;
+  color: #2f2f2f;
+  margin-bottom: 70px;
+}
+.merch-text3 {
+  font-size: 60px;
+  margin: 70px 0 70px 0;
+  font-weight: 600;
+}
+.merch-text4 {
+  color: #111111;
+  font-weight: 300;
+  font-size: 26px;
+}
+.col-merch-img {
+  width: 600px;
+}
+
+.merch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid #2f2f2f;
+  border-radius: 20px;
+}
+
+/* From Uiverse.io by adamgiebl */
+.cssbuttons-io-button {
+  margin-top: 80px;
+  background: #601feb;
+  color: white;
+  font-family: inherit;
+  padding: 0.35em;
+  padding-left: 1.2em;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 0.9em;
+  border: none;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 0 1.6em -0.6em #714da6;
+  overflow: hidden;
+  position: relative;
+  height: 2.8em;
+  width: 70%; /* Menambahkan width untuk membuat button lebih panjang */
+  padding-right: 3.3em;
+  cursor: pointer;
+}
+
+.cssbuttons-io-button .icon {
+  background: #b8e801;
+  margin-left: 1em;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2em;
+  width: 2.2em;
+  border-radius: 0.7em;
+  box-shadow: 0.1em 0.1em 0.6em 0.2em #7b52b9;
+  right: 0.3em;
+  transition: all 0.3s;
+}
+
+.cssbuttons-io-button:hover .icon {
+  width: calc(100% - 0.6em);
+}
+
+.cssbuttons-io-button .icon svg {
+  width: 1.1em;
+  transition: transform 0.3s;
+  color: #7b52b9;
+}
+
+.cssbuttons-io-button:hover .icon svg {
+  transform: translateX(0.1em);
+}
+
+.cssbuttons-io-button:active .icon {
+  transform: scale(0.95);
+}
+
+/* contact */
+.contact {
+  margin-top: 100px;
+  background-color: #111111;
+  border-radius: 65px 65px 0 0;
+  padding: 0px 0 50px 0; /* Menambahkan padding untuk ruang di dalam */
+}
+.container-contact{
+  margin-bottom: 200px;
+}
+.col-contact-item{
+  
+}
+.contact-title {
+  font-size: 120px;
+  font-weight: 700;
+  color: #fff;
+  padding-top: 100px;
+}
+
+
+
+.contact-item {
+  color: #fff;
+  display: flex; /* Menggunakan flex untuk item kontak */
+  align-items: center; /* Menyelaraskan item secara vertikal */
+  padding-left: 20px;
+  margin: 10px; /* Menambahkan margin untuk jarak antar item */
+  flex-grow: 1; /* Menetapkan flex-grow untuk memastikan semua item memiliki tinggi yang sama */
+  min-height: 100px; /* Menetapkan tinggi minimum untuk memastikan keseragaman */
+}
+
+.contact-item h4 {
+  color: #b8e801;
+  font-size: 40px;
+  font-weight: 600;
+}
+.contact-item p {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 200;
+}
+
+
+.contact-icon {
+  background-color: #b8e801;
+  width: 100px;
+  height: 100px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-icon i {
+  font-size: 60px;
+}
+
+/* Menambahkan aturan untuk menyusun item kontak */
+.row {
+  display: flex;
+  flex-wrap: wrap; /* Membungkus item ke baris berikutnya */
+  justify-content: center; /* Menyelaraskan item secara horizontal */
+}
+
+.col-md-5 {
+  flex: 0 0 45%; /* Mengatur lebar kolom menjadi 45% */
+  max-width: 45%; /* Mengatur lebar maksimum kolom */
+  margin: 10px; /* Menambahkan margin untuk jarak antar kolom */
+}
+
+/* tutup */
+.bg-paletine {
+  background-color: #b8e801;
+  transform: rotate(3deg);
+  border-radius: 50px;
+
+}
+
+.container-tutup {
+  position: relative;
+  height: 1000px;
+  display: flex;
+  align-items: center;
+  width: 90%;
+  margin-bottom: -300px;
+  
+}
+
+.text-container {
+  position: relative;
+  z-index: 1;
+}
+
+.tutup-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1); /* Membalik gambar secara horizontal */
+}
+/* booking */
+.booking{
+  text-align: center;
+  padding-top: 200px;
+}
+
+.book-title, .ticket-title {
+  font-size: 170px;
+  font-weight: bold;
+  color: #b8e801;
+  letter-spacing: 0.05em;
+  margin-bottom: -100px;
+}
+.ticket-title{
+  text-align: right;
+}
+.img-book{
+  width:110px;
+  heigth: auto;
+}
+
+.book-btn {
+  margin-top: 70px;
+  background: #601feb;
+  color: white;
+  font-family: inherit;
+  padding: 0px 0px  ;
+  padding-left: 1.2em;
+  font-weight: 600;
+  border-radius: 0.9em;
+  border: none;
+  letter-spacing: 0.7em;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 0 1.6em -0.6em #714da6;
+  overflow: hidden;
+  position: relative;
+  height: 6.8em;
+  width: 85%; /* Menambahkan width untuk membuat button lebih panjang */
+  padding-right: 3.3em;
+  cursor: pointer;
+  margin-left: 0px;
+
+}
+.book-btn span {
+  font-size: 50px; /* Membesarkan tulisan di dalam button */
+}
+
+.book-btn .icon {
+  background: #b8e801;
+  margin-left: 1em;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 5.2em;
+  width: 2.2em;
+  border-radius: 0.7em;
+  box-shadow: 0.1em 0.1em 0.6em 0.2em #7b52b9;
+  right: 0.3em;
+  transition: all 0.3s;
+}
+
+.book-btn:hover .icon {
+  width: calc(100% - 0.6em);
+}
+
+.book-btn .icon svg {
+  width: 1.1em;
+  transition: transform 0.3s;
+  color: #7b52b9;
+}
+
+.book-btn:hover .icon svg {
+  transform: translateX(0.1em);
+}
+
+.book-btn:active .icon {
+  transform: scale(0.95);
+}
+.hr-footer {
+  border: none;
+  height: 2px;
+  background-color: #fff;
+  margin: 20px 0;
+}
+
+.footer-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #b8e801;
+  margin-bottom: 30px;
+  
+}
+.footer-address {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 30px;
+}
+.footer-link {
+  font-size: 18px;
+  color: #fff;
+}
+.btn-footer {
+  font-size: 18px;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 25px;
+  padding: 10px 10px;
+}
+
+/* Media Queries */
+
+/* Mobile and Tablet Styles */
+@media (max-width: 1370px) {
+  /* General Styles */
+  .container {
+    width: 95%;
+  }
+
+  nav .navbar {
+    padding: 0px 10px;
+  }
+
+  nav .navbar .logo {
+    font-size: 34px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  nav .navbar .btn {
+    margin-left: 20px;
+    padding: 5px 10px;
+  }
+  .dropdown-menu.show,
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #b8e801;
+    width: 160px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 999;
+    text-align: center; /* Menyesuaikan teks ke tengah */
+  }
+  .dropdown-menu.show{
+    display: block;
+  }
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+  .dropdown-item-btn{
+    margin:0;
+    padding:0;
+    text-align: center;
+  }
+  nav .navbar .main-menu li {
+    padding: 0 15px;
+    margin: 0 5px;
+
+  }
+  nav .navbar .main-menu li a {
+
+    padding: 5px 10px;
+
+  }
+  .dropdown-menu .dropdown-item  {
+    border: 1px solid #111111;
+    border-radius:20px;
+    margin-bottom: 10px;
+    width: 130px;
+    display: block; /* Menjadikan item dropdown sebagai block untuk mengatur posisi */
+    margin: auto;
+   
+    padding:0; /* Mengatur margin untuk mengatur posisi ke tengah */
+  }
+  .dropdown-item:hover  {
+    background: #8baf00;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(139, 175, 0, 1);
+  }
+
+  .btn-mobile {
+    display: none;
+  }
+  .hero {
+    padding: 150px 0 100px 0;
+  }
+  /* contact */
+  .contact-title {
+    font-size: 150px;
+    font-weight: 700;
+    color: #fff;
+    padding-top: 100px;
+  }
+  
+  
+  
+  .contact-item {
+    color: #fff;
+    display: flex; /* Menggunakan flex untuk item kontak */
+    align-items: center; /* Menyelaraskan item secara vertikal */
+    padding-left: 20px;
+    margin: 10px; /* Menambahkan margin untuk jarak antar item */
+    flex-grow: 1; /* Menetapkan flex-grow untuk memastikan semua item memiliki tinggi yang sama */
+    min-height: 100px; /* Menetapkan tinggi minimum untuk memastikan keseragaman */
+  }
+  
+  .contact-item h4 {
+    color: #b8e801;
+    font-size: 60px;
+    font-weight: 600;
+  }
+  .contact-item p {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 200;
+  }
+  
+  
+  .contact-icon {
+    background-color: #b8e801;
+    width: 100px;
+    height: 100px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .contact-icon i {
+    font-size: 60px;
+  }
+  .book-title, .ticket-title {
+    font-size: 120px;
+    margin-bottom: -70px;
+
+
+    }
+
+
+    .book-btn {
+
+      height: 4.8em;
+      width: 80%; 
+       /* Menambahkan width untuk membuat button lebih panjang */
+
+    
+    }
+    .book-btn span {
+      font-size: 36px; /* Membesarkan tulisan di dalam button */
+    }
+    .book-btn .icon {
+
+      height: 4.2em;
+      width: 3.2em;
+
+    }
+
+
+  .container-tutup {
+    width: 90%;
+  }
+
+}
+
+/* Mobile Styles */
+@media (max-width: 1000px) and (min-width: 701px) {
+  /* General Styles */
+  .container {
+    width: 100%;
+  }
+
+  nav .navbar {
+    justify-content: center;
+    padding: 10px 5px;
+    gap: 20px;
+  }
+
+  nav .navbar .main-menu {
+    justify-content: center;
+  }
+
+  nav .navbar .main-menu li {
+    padding: 0 0;
+    margin: 0 5px;
+  }
+
+  nav .navbar .main-menu li a {
+    font-size: 15px;
+  }
+
+  nav .navbar .btn {
+    font-size: 15px;
+  }
+
+  /* Hero Section */
+  .text-slogan {
+    font-size: 20px;
+  }
+
+  /* About Section */
+  .row-text-about {
+    margin-top: 50px;
+  }
+  .text-about {
+    font-size: 30px;
+    text-align: center;
+  }
+
+  /* Event Section */
+  .event {
+    padding: 50px 0px;
+
+    
+  }
+
+  .event .small-text {
+    font-size: 80px;
+  }
+
+  .event .display-1 {
+    font-size: 80px;
+  }
+
+  .event .display-2 {
+    font-size: 30px;
+  }
+
+  /* Swiper Styles */
+  .slide-content {
+    margin: 10 10px;
+  }
+
+  .swiper-slide {
+    width: 200%;
+    height: 100%;
+    
+  }
+  .card-content-name {
+    width: 100%;
+  }
+  .card-content-des{
+    height: 220px;
+  }
+
+  /* Timeline Styles */
+  .timeline {
+    display: block;
+  }
+
+  .timeline::before,
+  .timeline::after {
+    width: 50px;
+  }
+
+  .timeline .info {
+    display: none;
+  }
+  /* merchandise */
+
+  .merch-text {
+    text-align: center;
+    margin: 0px auto;
+  }
+
+
+
+  .merch-text3 {
+    font-size: 24px !important;
+    width: 80%;
+    margin: 40px auto;
+  }
+
+  .merch-text4 {
+    font-size: 20px !important;
+    width: 80%;
+    margin: 40px auto;
+  }
+  .merch-btn{
+    margin: 40px auto;
+    width: 100%;
+  }
+  /* contact */
+  .contact-title {
+    font-size: 110px;
+    font-weight: 700;
+    color: #fff;
+    padding-top: 100px;
+  }
+  
+  
+  
+  .contact-item {
+    color: #fff;
+    display: flex; /* Menggunakan flex untuk item kontak */
+    align-items: center; /* Menyelaraskan item secara vertikal */
+    padding-left: 20px;
+    margin: 10px; /* Menambahkan margin untuk jarak antar item */
+    flex-grow: 1; /* Menetapkan flex-grow untuk memastikan semua item memiliki tinggi yang sama */
+    min-height: 100px; /* Menetapkan tinggi minimum untuk memastikan keseragaman */
+  }
+  
+  .contact-item h4 {
+    color: #b8e801;
+    font-size: 70px;
+    font-weight: 600;
+  }
+  .contact-item p {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 200;
+  }
+  .container-tutup {
+    width: 90%;
+  }
+  .book-title, .ticket-title {
+    font-size: 78px;
+    margin-bottom: -50px;
+
+    
+    }
+    .img-book{
+      width:70px;
+      heigth: auto;
+    }
+
+    .book-btn {
+
+      height: 3.8em;
+      width: 65%; /* Menambahkan width untuk membuat button lebih panjang */
+      padding-right: 3.3em;
+      margin-top: 40px;
+
+
+    }
+    .book-btn span {
+      font-size: 16px; /* Membesarkan tulisan di dalam button */
+    }
+
+    .book-btn .icon {
+      
+      height: 3.2em;
+      width: 3.2em;
+
+    }
+  /* footer */
+  .btn-footer{
+    font-size:14px;
+    padding: 10px 10px;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 700px) and (min-width: 425px) {
+  /* nav */
+  .container {
+    width: 100%;
+    padding: 0 15px;
+  }
+  .logo img{
+    width: 90px;
+    height: auto;
+  }
+
+  .btn-mobile {
+    display: block;
+    margin-top: 20px;
+  }
+  nav .navbar {
+    border-radius: 20px;
+    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.95);
+  }
+  nav .navbar.active {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  nav .navbar .main-menu {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 200px;
+    height: auto;
+    padding: 0px;
+    border-radius: 20px;
+    flex-direction: column;
+    background: #111111;
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transform-origin: top right;
+    box-shadow: 0 5px 15px rgba(184, 232, 1, 0.3);
+    display: flex;
+    align-items: left;
+    ;
+  }
+  nav .navbar .main-menu li {
+    padding: 15px 0;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0px;
+  }
+  nav .navbar .main-menu li:hover {
+    background: none;
+    transform: none;
+    box-shadow: none;
+    border-radius: 0;
+    color: #b8e801;
+  }
+  nav .navbar .main-menu li a{
+    color: #b8e801;
+  }
+  nav .navbar .main-menu li a:hover{
+    color: #b8e801;
+  }
+
+  nav .navbar .main-menu li:last-child {
+    border-bottom: none;
+  }
+  nav .navbar .main-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  nav .navbar .nav-btn {
+    display: block;
+    color: #000;
+  }
+
+  nav .navbar  .btn-register{
+    border-radius: 100px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2f2f2f;
+    background: #b8e801;
+    padding: 10px 30px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 0;
+    border: none;
+  }
+  
+  nav .navbar .btn-register:hover {
+    background: #8baf00;
+    transform: none;
+    box-shadow: none;
+  }
+  .dropdown-menu.show {
+    background-color: #111111;
+    width: 200px;
+    text-align: center; /* Menyesuaikan teks ke tengah */
+    margin-left: -15px; /* Menyesuaikan posisi untuk sejajar dengan main-menu */
+  }
+  /* General Styles */
+  .text-slogan {
+    font-size: 20px !important;
+  }
+  .about {
+    padding: 0 0px 100px 0px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .row-text-about {
+    margin-top: 50px;
+  }
+  .about .text-about{
+    font-size: 22px;
+    text-align: center;
+
+  }
+  /* swipe */
+
+  .card-content-name {
+    width: 100%;
+  }
+  .card-content-des{
+    height: 270px;
+  }
+
+  /* Event Section */
+  .event{
+    padding: 50px 0px !important; 
+
+  
+  }
+  .event .small-text {
+    font-size: 60px !important;
+  }
+  .event .text-about{
+    font-size: 12px;            
+    text-align: left;
+  }
+
+  .event .display-1 {
+    font-size: 60px !important;
+  }
+
+  .event .display-2 {
+    font-size: 25px !important;
+  }
+  .roundown-container .small-text{
+    font-size: 40px;
+
+  }
+  .timeline{
+    margin: 100px 0px;
+  }
+
+  /* Merchandise Section */
+  .merch-text {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .text-merch2 {
+    font-size: 80px !important;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .merch-title {
+    font-size: 28px !important;
+    text-align: center;
+    margin: 0 auto;
+    letter-spacing: 10px;
+  }
+
+  .merch-text3 {
+    font-size: 24px !important;
+    width: 90%;
+    text-align: center;
+    margin: 40px auto;
+  }
+
+  .merch-text4 {
+    font-size: 20px !important;
+    width: 90%;
+    text-align: center;
+    margin: 40px auto;
+  }
+  .merch-btn{
+    margin: 40px auto;
+    width: 100%;
+  }
+  .col-merch-img {
+    width: 100% !important;
+  }
+
+  .merch-img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Contact Section */
+/* contact */
+  .contact-title {
+    font-size: 70px;
+    font-weight: 700;
+    color: #fff;
+    padding-top: 100px;
+  }
+  
+  
+
+  
+  .contact-item h4 {
+    color: #b8e801;
+    font-size: 50px;
+    font-weight: 600;
+  }
+  .contact-item p {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 200;
+  }
+
+  .contact-icon {
+    width: 70px !important;
+    height: 70px !important;
+  }
+  .contact-icon i {
+    font-size: 50px !important;
+  }
+  .text-tutup{
+    font-size: 60px !important;
+  }
+  .container-tutup {
+    width: 100%;
+    margin-bottom: -200px;
+  }
+  .book-title, .ticket-title {
+    font-size: 46px;
+    margin-bottom: -30px;
+    
+  }
+  .img-book{
+    width:50px;
+    heigth: auto;
+  }
+
+  .book-btn {
+
+    letter-spacing: 0em;
+    margin-top: 20px;
+    height: 2.8em;
+    width: 60%; /* Menambahkan width untuk membuat button lebih panjang */
+
+
+
+
+  }
+  .book-btn span {
+    font-size: 14px; /* Membesarkan tulisan di dalam button */
+  }
+
+  .book-btn .icon {
+
+    height: 2.2em;
+    width: 2.2em;
+
+  }
+  /* Footer Section */
+  .footer-title {
+    font-size: 24px !important;
+  }
+
+  .footer-address,
+  .footer-link {
+    font-size: 16px !important;
+  }
+
+  .btn-footer {
+    font-size: 12px !important;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 424px) {
+  /* nav */
+  .container {
+    width: 100%;
+    padding: 0 15px;
+  }
+  .logo img{
+    width: 90px;
+    height: auto;
+  }
+
+  .btn-mobile {
+    display: block;
+    margin-top: 20px;
+  }
+  nav .navbar {
+    border-radius: 20px;
+    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.95);
+  }
+  nav .navbar.active {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  nav .navbar .main-menu {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 200px;
+    height: auto;
+    padding: 0px;
+    border-radius: 20px;
+    flex-direction: column;
+    background: #111111;
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transform-origin: top right;
+    box-shadow: 0 5px 15px rgba(184, 232, 1, 0.3);
+    display: flex;
+    align-items: left;
+    ;
+  }
+  nav .navbar .main-menu li {
+    padding: 15px 0;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0px;
+  }
+  nav .navbar .main-menu li:hover {
+    background: none;
+    transform: none;
+    box-shadow: none;
+    border-radius: 0;
+    color: #b8e801;
+  }
+  nav .navbar .main-menu li a{
+    color: #b8e801;
+  }
+  nav .navbar .main-menu li a:hover{
+    color: #b8e801;
+  }
+  nav .navbar .main-menu li:last-child {
+    border-bottom: none;
+  }
+  nav .navbar .main-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  nav .navbar .nav-btn {
+    display: block;
+    color: #000;
+  }
+
+  nav .navbar  .btn-register{
+    border-radius: 100px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2f2f2f;
+    background: #b8e801;
+    padding: 10px 30px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 0;
+    border: none;
+  }
+  
+  nav .navbar .btn-register:hover {
+    background: #8baf00;
+    transform: none;
+    box-shadow: none;
+  }
+  .dropdown-menu.show {
+    background-color: #111111;
+    width: 200px;
+    text-align: center; /* Menyesuaikan teks ke tengah */
+    margin-left: -15px; /* Menyesuaikan posisi untuk sejajar dengan main-menu */
+  }
+  /* General Styles */
+  .text-slogan {
+    font-size: 20px !important;
+  }
+  .about {
+    padding: 0 0px 100px 0px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .row-text-about {
+    margin-top: 50px;
+  }
+  .about .text-about{
+    font-size: 22px;
+    text-align: center;
+
+  }
+  /* swipe */
+  .swiper-slide-active{
+    
+    transform: scale(1.05);
+  }
+  .card-content-name {
+    width: 100%;
+  }
+  .card-content-des{
+    height: 270px;
+  }
+
+  /* Event Section */
+  .event {
+    padding: 50px 0px;
+
+    
+  }
+  .event .small-text {
+    font-size: 60px !important;
+  }
+  .event .text-about{
+    font-size: 12px;            
+    text-align: left;
+  }
+
+  .event .display-1 {
+    font-size: 60px !important;
+  }
+
+  .event .display-2 {
+    font-size: 25px !important;
+  }
+  .roundown-container .small-text{
+    font-size: 40px;
+
+  }
+  .timeline{
+    margin: 100px 0px;
+  }
+
+  /* Merchandise Section */
+  .merch-text {
+    text-align: center;
+    margin: 0px auto;
+  }
+
+  .merch-title {
+    font-size: 24px !important;
+    margin: 0px auto;
+    letter-spacing: 10px;
+  }
+
+  .merch-text3 {
+    font-size: 24px !important;
+    width: 90%;
+    margin: 40px auto;
+  }
+
+  .merch-text4 {
+    font-size: 20px !important;
+    width: 90%;
+    margin: 40px auto;
+  }
+  .merch-btn{
+    margin: 40px auto;
+    width: 100%;
+  }
+  .col-merch-img {
+    width: 100% !important;
+  }
+
+  .merch-img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Contact Section */
+/* contact */
+  .contact-title {
+    font-size: 60px;
+    font-weight: 700;
+    color: #fff;
+    padding-top: 100px;
+  }
+  .contact-item{
+    padding-left: 0px;
+  }
+  
+
+  
+  .contact-item h4 {
+    color: #b8e801;
+    font-size: 40px;
+    font-weight: 600;
+  }
+  .contact-item p {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 200;
+  }
+
+  .contact-icon {
+    width: 70px !important;
+    height: 70px !important;
+  }
+  .contact-icon i {
+    font-size: 50px !important;
+  }
+  .text-tutup{
+    font-size: 50px !important;
+  }
+  .container-tutup {
+    width: 100%;
+    margin-bottom: -250px;
+  }
+
+  .book-title, .ticket-title {
+    font-size: 40px;
+    font-weight: bold;
+    color: #b8e801;
+    letter-spacing: 0.05em;
+    margin-bottom: -20px;
+    
+  }
+  .img-book{
+    width:30px;
+    heigth: auto;
+  }
+
+  .book-btn {
+
+    height: 1.8em;
+    width: 100%; /* Menambahkan width untuk membuat button lebih panjang */
+    letter-spacing: 0em;
+    margin-top: 20px;
+
+  }
+  .book-btn span {
+    font-size: 10px; /* Membesarkan tulisan di dalam button */
+  }
+
+  .book-btn .icon {
+
+    height: 1.2em;
+    width: 2.2em;
+
+  }
+  /* Footer Section */
+  .footer-title {
+    font-size: 24px !important;
+  }
+
+  .footer-address,
+  .footer-link {
+    font-size: 16px !important;
+  }
+
+  .btn-footer {
+    font-size: 12px !important;
+    margin-top: 10px;
+  }
+}
